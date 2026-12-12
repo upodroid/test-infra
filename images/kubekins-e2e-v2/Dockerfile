@@ -35,7 +35,15 @@ ENV IMAGE=${IMAGE_ARG} \
 # common util tools
 # upgrade first so packages already in the base image pick up security fixes
 # released after the base image snapshot was published
-RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
+#
+# curl and openssh-client come from backports: the versions in stable carry
+# CVEs that Debian has not fixed there, and the backports are the upstream
+# releases that fix them. The backported openssh-client needs a sysusers
+# provider, systemd-standalone-sysusers keeps it from pulling in systemd.
+RUN . /etc/os-release \
+    && sed -i "s/^Suites: ${VERSION_CODENAME} ${VERSION_CODENAME}-updates\$/& ${VERSION_CODENAME}-backports/" /etc/apt/sources.list.d/debian.sources \
+    && grep -q "${VERSION_CODENAME}-backports" /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     curl \
@@ -61,6 +69,11 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     zlib1g-dev \
     graphviz \
     bc \
+    && apt-get install -y --no-install-recommends -t "${VERSION_CODENAME}-backports" \
+    curl \
+    libcurl3t64-gnutls \
+    openssh-client \
+    systemd-standalone-sysusers \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m pip install --ignore-installed --no-cache-dir --break-system-packages --upgrade pip uv setuptools wheel
 
