@@ -14,7 +14,7 @@
 
 # Includes basic workspace setup, with gcloud and a bootstrap runner
 
-FROM debian:trixie-20261020
+FROM debian:trixie-20261123
 ARG TARGETARCH
 
 WORKDIR /workspace
@@ -33,7 +33,9 @@ ENV IMAGE=${IMAGE_ARG} \
     CLOUDSDK_CORE_DISABLE_PROMPTS=1
 
 # common util tools
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# upgrade first so packages already in the base image pick up security fixes
+# released after the base image snapshot was published
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     curl \
