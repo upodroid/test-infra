@@ -55,18 +55,18 @@ substitutions:
   _AWS_ECR_REGISTRY: 468814281478.dkr.ecr.us-east-2.amazonaws.com
   _AWS_REGION: us-east-2
   _AWS_ROLE_ARN: arn:aws:iam::468814281478:role/cloudbuild
-  _CFSSL_VERSION: 1.7.1
+  _CFSSL_VERSION: 1.7.2
   _CONFIG: master
   _GIT_TAG: '12345'
   _K8S_RELEASE: stable
   _K8S_BRANCH: master
   _KIND_VERSION: '0.33.0'
   _KUBETEST2_VERSION: 'master'
-  _YQ_VERSION: v4.54.1
+  _YQ_VERSION: v4.54.3
   _DOCKER_VERSION: 5:29.*
-  _HELM_VERSION: v4.2.4
-  _GH_VERSION: 2.103.3
-  _TENV_VERSION: v4.15.1
+  _HELM_VERSION: v4.3.3
+  _GH_VERSION: 2.107.0
+  _TENV_VERSION: v4.16.9
   _REGISTRY: us-central1-docker.pkg.dev/k8s-staging-test-infra/images
 timeout: 3600s
 options:
